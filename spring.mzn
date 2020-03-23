@@ -54,8 +54,8 @@ constraint forall(i in 5..n_days)(
 solve maximize wallet[n_days];
 
 output ["planted_parsnips:expenses:wallet\n"] ++
-       [show(planted_parsnips[i]) ++ ":" ++
-        show(expenses[i]) ++ ":" ++
-        show(wallet[i]) ++ "\t" ++
+       [show(planted_parsnips[i]) ++
+        " -" ++ show(expenses[i]) ++
+        " +" ++ show(wallet[i]) ++ "\t" ++
         if i mod 7 == 0 then "\n" else "" endif
         | i in DAYS ];
