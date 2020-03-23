@@ -32,6 +32,8 @@ int: seeds_max = 20;
 set of int: DAYS = 1..n_days;
 enum CROPS = { blue_jazz, cauliflower, green_bean, kale, parsnip, potato,
                rhubarb,   strawberry,  tulip};
+array[CROPS] of string: crop_initials = ["ja", "cf", "gb", "kl", "ps", "po",
+                                         "ru", "st", "tu"];
 array[CROPS] of float: cost_seeds  = [30,  80, 60,  70, 20, 50, 100, 100, 20];
 array[CROPS] of float: revenue     = [50, 175, 40, 110, 35, 80, 220, 120, 30];
 array[CROPS] of int: days_grow   = [7, 12, 10, 6, 4, 6, 13, 8, 6];
@@ -104,6 +106,9 @@ solve maximize wallet[n_days];
 
 output ["day | wallet   | expenses | plant                      | " ++
         "harvest\n"] ++
+       ["    |          |          | " ++
+       join(" ", [crop_initials[c] | c in CROPS]) ++ " | " ++
+       join(" ", [crop_initials[c] | c in CROPS]) ++ "\n"] ++
        [join("\n",
              [join(" | ",
                    [show_int(3, i),
