@@ -93,7 +93,7 @@ constraint
 % Fastest solver for this in MiniZinc is "COIN-BC 2.10/1.17 [built-in]".
 solve maximize wallet[n_days];
 
-output ["day | wallet    | expenses | planted\n"] ++
+output ["day | wallet   | expenses | planted\n"] ++
        [join("\n",
              [join(" | ",
                    [show_int(3, i),
