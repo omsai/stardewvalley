@@ -25,19 +25,19 @@
 % - Player energy.
 
 int: n_days = 28;
-int: wallet_init = 500;
-int: cost_parsnip = 20;
-int: revenue_parsnip = 35;
+float: wallet_init = 500.0;
+float: cost_parsnip = 20.0;
+float: revenue_parsnip = 35.0;
 
 % Parsnip.
 set of int: DAYS = 1..n_days;
 array[DAYS] of var 0..20: planted_parsnips;
-array[DAYS] of var int: wallet;
-array[DAYS] of var int: expenses;
+array[DAYS] of var float: wallet;
+array[DAYS] of var float: expenses;
 % Boundaries.
 constraint wallet[1] = wallet_init;
-constraint forall(i in DAYS)(wallet[i] >= 0);
-constraint forall(i in DAYS)(expenses[i] >= 0);
+constraint forall(i in DAYS)(wallet[i] >= 0.0);
+constraint forall(i in DAYS)(expenses[i] >= 0.0);
 % Costs.
 constraint forall(i in DAYS)(expenses[i] = planted_parsnips[i] * cost_parsnip);
 constraint forall(i in DAYS)(expenses[i] <= wallet[i]);
