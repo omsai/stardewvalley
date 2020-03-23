@@ -50,10 +50,9 @@ constraint
 constraint
   forall(i in DAYS)(
     expenses[i] = sum([expenses_crop[i, c] | c in CROPS]));
-int: days_grow_min = min(days_grow);
 constraint
-  forall(i in (days_grow_min + 1)..n_days)(
-    forall(c in CROPS)(
+  forall(c in CROPS)(
+    forall(i in (days_grow[c] + 1)..n_days)(
       harvest[i, c] = planted[i - days_grow[c], c]));
 
 % Boundaries required.
@@ -79,7 +78,7 @@ constraint
 
 % Income.
 constraint
-  forall(i in DAYS)(
+  forall(i in 2..n_days)(
     forall(c in CROPS)(
       wallet[i] =
         % Propagate expenses to the next day.
