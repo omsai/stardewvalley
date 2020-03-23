@@ -71,7 +71,11 @@ constraint forall(i in DAYS)(forall(c in CROPS)(expenses_crop[i, c] >= 0.0));
 % Costs.
 constraint
   forall(i in DAYS)(
-    expenses[i] = sum([planted[i, c] * cost_seeds[c] | c in CROPS]));
+    forall(c in CROPS)(
+      expenses_crop[i, c] = planted[i, c] * cost_seeds[c]));
+constraint
+  forall(i in DAYS)(
+    expenses[i] = sum([expenses_crop[i, c] | c in CROPS]));
 constraint
   forall(c in CROPS)(
     forall(i in (n_days + 1 - days_grow[c])..n_days)(
@@ -84,11 +88,15 @@ constraint
 constraint
   forall(i in 2..n_days)(
     forall(c in CROPS)(
-      wallet[i] =
+      wallet_crop[i, c] =
         % Propagate expenses to the next day.
-        wallet[i-1] - expenses[i-1] +
+        wallet_crop[i-1, c] - expenses_crop[i-1, c] +
         % Income from initial harvest and regrowth.
         harvest[i, c] * revenue[c]));
+constraint
+  forall(i in DAYS)(
+    forall(c in CROPS)(
+      wallet[i] = sum([wallet_crop[i, c] | c in CROPS])));
 
 % Fastest solver for this in MiniZinc is "COIN-BC 2.10/1.17 [built-in]".
 solve maximize wallet[n_days];
