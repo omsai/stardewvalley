@@ -54,6 +54,10 @@ constraint
   forall(c in CROPS)(
     forall(i in (days_grow[c] + 1)..n_days)(
       harvest[i, c] = planted[i - days_grow[c], c]));
+constraint
+  forall(c in CROPS)(
+    forall(i in 1..days_grow[c])(
+      harvest[i, c] = 0));
 
 % Boundaries required.
 constraint wallet[1] = wallet_init;
