@@ -16,6 +16,7 @@
 % - 28 days per season.
 % - Maximum available money; start with 500 in the spring.
 % - Seed cost and replanting time.
+% - Maximum number of seeds that can be purchased from the store.
 % - Plot size can grow during the season.
 %
 % Ignore the following for now:
