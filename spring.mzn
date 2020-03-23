@@ -58,13 +58,14 @@ constraint
     forall(i in (days_grow[c] + 1)..n_days)(
       if days_regrow[c] != 0 then
         harvest[i, c] = sum(
-          [planted[i - days_grow[c], c]] ++
-          [if (i + j - days_grow[c]) mod days_regrow[c] == 0 then
+          [if (j - (i - days_grow[c])) mod days_regrow[c] == 0 then
+             %trace("\(c),i=\(i),j=\(j)\n",
              planted[j, c]
+             %)
            else
              0
            endif
-           | j in 1..(i - days_regrow[c])])
+           | j in 1..(i - days_grow[c])])
       else
         harvest[i, c] = planted[i - days_grow[c], c]
       endif));
