@@ -31,13 +31,11 @@ int: revenue_parsnip = 35;
 
 % Parsnip.
 set of int: DAYS = 1..n_days;
-array[DAYS] of var int: planted_parsnips;
+array[DAYS] of var 0..20: planted_parsnips;
 array[DAYS] of var int: wallet;
 array[DAYS] of var int: expenses;
 % Boundaries.
 constraint wallet[1] = wallet_init;
-constraint forall(i in DAYS)(planted_parsnips[i] >= 0);
-constraint forall(i in DAYS)(planted_parsnips[i] <= 20);  % Try to speed up :/
 constraint forall(i in DAYS)(wallet[i] >= 0);
 constraint forall(i in DAYS)(expenses[i] >= 0);
 % Costs.
