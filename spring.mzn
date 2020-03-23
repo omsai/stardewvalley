@@ -41,6 +41,7 @@ constraint forall(i in DAYS)(expenses[i] >= 0);
 % Costs.
 constraint forall(i in DAYS)(expenses[i] = planted_parsnips[i] * cost_parsnip);
 constraint forall(i in DAYS)(expenses[i] <= wallet[i]);
+constraint forall(i in 25..28)(planted_parsnips[i] = 0);
 % Propagate expenses to the next day.
 constraint forall(i in 2..4)(
   wallet[i] = wallet[i-1] - expenses[i-1]);
