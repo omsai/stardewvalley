@@ -1,0 +1,40 @@
+{
+    "builtinSolverConfigs": [
+        {
+            "additionalCompilerCommandline": "",
+            "additionalData": "",
+            "clearOutputWindow": true,
+            "compressSolutionOutput": 100,
+            "defaultBehavior": true,
+            "flatteningStats": false,
+            "freeSearch": false,
+            "id": "org.minizinc.mip.coin-bc",
+            "nThreads": 1,
+            "name": "COIN-BC 2.10/1.17",
+            "optimizationLevel": 1,
+            "outputTiming": false,
+            "printIntermediate": false,
+            "runSolutionChecker": true,
+            "solverFlags": "",
+            "solvingStats": false,
+            "stopAfter": 1,
+            "timeLimit": 0,
+            "useExtraOptions": false,
+            "verboseFlattening": false,
+            "verboseSolving": false,
+            "version": "2.10/1.17"
+        }
+    ],
+    "openFiles": [
+        "spring.mzn"
+    ],
+    "openTab": 0,
+    "projectFiles": [
+        "spring.mzn"
+    ],
+    "projectSolverConfigs": [
+    ],
+    "selectedBuiltinConfigId": "org.minizinc.mip.coin-bc",
+    "selectedBuiltinConfigVersion": "2.10/1.17",
+    "version": 105
+}
