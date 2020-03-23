@@ -56,7 +56,19 @@ constraint
 constraint
   forall(c in CROPS)(
     forall(i in (days_grow[c] + 1)..n_days)(
-      harvest[i, c] = planted[i - days_grow[c], c]));
+      if days_regrow[c] != 0 /\
+         i > days_grow[c] + days_regrow[c] then
+        harvest[i, c] = sum(
+          [planted[i - days_grow[c], c]] ++
+          [if (i + j - days_grow[c]) mod days_regrow[c] == 0 then
+             planted[j, c]
+           else
+             0
+           endif
+           | j in 1..(i - days_regrow[c])])
+      else
+        harvest[i, c] = planted[i - days_grow[c], c]
+      endif));
 constraint
   forall(c in CROPS)(
     forall(i in 1..days_grow[c])(
