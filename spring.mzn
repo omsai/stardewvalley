@@ -30,11 +30,12 @@ int: n_days = 28;
 float: wallet_init = 500.0;
 int: seeds_max = 20;
 set of int: DAYS = 1..n_days;
-enum CROPS = { parsnip, strawberry };
-array[CROPS] of float: cost_seeds  = [20, 100];
-array[CROPS] of float: revenue     = [35, 120];
-array[CROPS] of int: days_grow   = [4, 8];
-array[CROPS] of int: days_regrow = [0, 4];
+enum CROPS = { blue_jazz, cauliflower, green_bean, kale, parsnip, potato,
+               rhubarb,   strawberry,  tulip};
+array[CROPS] of float: cost_seeds  = [30,  80, 60,  70, 20, 50, 100, 100, 20];
+array[CROPS] of float: revenue     = [50, 175, 40, 110, 35, 80, 220, 120, 30];
+array[CROPS] of int: days_grow   = [7, 12, 10, 6, 4, 6, 13, 8, 6];
+array[CROPS] of int: days_regrow = [0,  0,  3, 0, 0, 0,  0, 4, 0];
 
 % Model variables.
 array[DAYS, CROPS] of var 0..seeds_max: planted;
@@ -101,7 +102,8 @@ constraint
 % Fastest solver for this in MiniZinc is "COIN-BC 2.10/1.17 [built-in]".
 solve maximize wallet[n_days];
 
-output ["day | wallet   | expenses | plant | harvest\n"] ++
+output ["day | wallet   | expenses | plant                      | " ++
+        "harvest\n"] ++
        [join("\n",
              [join(" | ",
                    [show_int(3, i),
