@@ -25,38 +25,76 @@
 % - Watering time.
 % - Player energy.
 
+% Data.
 int: n_days = 28;
 float: wallet_init = 500.0;
-float: cost_parsnip = 20.0;
-float: revenue_parsnip = 35.0;
-
-% Parsnip.
+int: seeds_max = 20;
 set of int: DAYS = 1..n_days;
-array[DAYS] of var 0..20: planted_parsnips;
+enum CROPS = { parsnip, strawberry };
+array[CROPS] of float: cost_seeds  = [20, 100];
+array[CROPS] of float: revenue     = [35, 120];
+array[CROPS] of int: days_grow   = [4, 8];
+array[CROPS] of int: days_regrow = [0, 4];
+
+% Model variables.
+array[DAYS, CROPS] of var 0..seeds_max: planted;
+array[DAYS, CROPS] of var int: harvest;
+array[DAYS, CROPS] of var float: wallet_crop;
 array[DAYS] of var float: wallet;
+array[DAYS, CROPS] of var float: expenses_crop;
 array[DAYS] of var float: expenses;
-% Boundaries.
+% Model variable dimension reduction.
+constraint
+  forall(i in DAYS)(
+    wallet[i] = sum([wallet_crop[i, c] | c in CROPS]));
+constraint
+  forall(i in DAYS)(
+    expenses[i] = sum([expenses_crop[i, c] | c in CROPS]));
+int: days_grow_min = min(days_grow);
+constraint
+  forall(i in (days_grow_min + 1)..n_days)(
+    forall(c in CROPS)(
+      harvest[i, c] = planted[i - days_grow[c], c]));
+
+% Boundaries required.
 constraint wallet[1] = wallet_init;
 constraint forall(i in DAYS)(wallet[i] >= 0.0);
 constraint forall(i in DAYS)(expenses[i] >= 0.0);
+constraint forall(i in DAYS)(forall(c in CROPS)(harvest[i, c] >= 0));
+% Boundaries to speed up computation.
+constraint forall(i in DAYS)(forall(c in CROPS)(wallet_crop[i, c] >= 0.0));
+constraint forall(i in DAYS)(forall(c in CROPS)(expenses_crop[i, c] >= 0.0));
+
 % Costs.
-constraint forall(i in DAYS)(expenses[i] = planted_parsnips[i] * cost_parsnip);
-constraint forall(i in DAYS)(expenses[i] <= wallet[i]);
-constraint forall(i in 25..28)(planted_parsnips[i] = 0);
-% Propagate expenses to the next day.
-constraint forall(i in 2..4)(
-  wallet[i] = wallet[i-1] - expenses[i-1]);
-% Harvest income.
-constraint forall(i in 5..n_days)(
-  wallet[i] = wallet[i-1] - expenses[i-1] +
-              planted_parsnips[i-4] * revenue_parsnip);
+constraint
+  forall(i in DAYS)(
+    expenses[i] = sum([planted[i, c] * cost_seeds[c] | c in CROPS]));
+constraint
+  forall(c in CROPS)(
+    forall(i in (n_days + 1 - days_grow[c])..n_days)(
+      planted[i, c] = 0));
+constraint
+  forall(i in DAYS)(
+    expenses[i] <= wallet[i]);
+
+% Income.
+constraint
+  forall(i in DAYS)(
+    forall(c in CROPS)(
+      wallet[i] =
+        % Propagate expenses to the next day.
+        wallet[i-1] - expenses[i-1] +
+        % Income from initial harvest and regrowth.
+        harvest[i, c] * revenue[c]));
 
 % Fastest solver for this in MiniZinc is "COIN-BC 2.10/1.17 [built-in]".
 solve maximize wallet[n_days];
 
-output ["planted_parsnips:expenses:wallet\n"] ++
-       [show(planted_parsnips[i]) ++
-        " -" ++ show(expenses[i]) ++
-        " +" ++ show(wallet[i]) ++ "\t" ++
-        if i mod 7 == 0 then "\n" else "" endif
-        | i in DAYS ];
+output ["day | wallet    | expenses | planted\n"] ++
+       [join("\n",
+             [join(" | ",
+                   [show_int(3, i),
+                    show_float(8, 0, wallet[i]),
+                    show_float(8, 0, expenses[i]),
+                    join(" ",  [show(planted[i, c]) | c in CROPS])])
+              | i in DAYS])];
