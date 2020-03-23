@@ -95,5 +95,5 @@ output ["day | wallet    | expenses | planted\n"] ++
                    [show_int(3, i),
                     show_float(8, 0, wallet[i]),
                     show_float(8, 0, expenses[i]),
-                    join(" ",  [show(planted[i, c]) | c in CROPS])])
+                    join(" ",  [show_int(2, planted[i, c]) | c in CROPS])])
               | i in DAYS])];
