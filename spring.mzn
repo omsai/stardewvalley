@@ -117,16 +117,17 @@ constraint
 % Fastest solver for this in MiniZinc is "COIN-BC 2.10/1.17 [built-in]".
 solve maximize wallet[n_days];
 
-output ["day | wallet   | expenses | plant                      | " ++
-        "harvest\n"] ++
-       ["    |          |          | " ++
-       join(" ", [crop_initials[c] | c in CROPS]) ++ " | " ++
-       join(" ", [crop_initials[c] | c in CROPS]) ++ "\n"] ++
-       [join("\n",
-             [join(" | ",
-                   [show_int(3, i),
-                    show_float(8, 0, wallet[i]),
-                    show_float(8, 0, expenses[i]),
-                    join(" ",  [show_int(2, planted[i, c]) | c in CROPS]),
-                    join(" ",  [show_int(2, harvest[i, c]) | c in CROPS])])
-              | i in DAYS])];
+output
+  ["day | wallet   | expenses | plant                      | " ++
+   "harvest\n"] ++
+  ["    |          |          | " ++
+  join(" ", [crop_initials[c] | c in CROPS]) ++ " | " ++
+  join(" ", [crop_initials[c] | c in CROPS]) ++ "\n"] ++
+  [join("\n",
+        [join(" | ",
+              [show_int(3, i),
+               show_float(8, 0, wallet[i]),
+               show_float(8, 0, expenses[i]),
+               join(" ",  [show_int(2, planted[i, c]) | c in CROPS]),
+               join(" ",  [show_int(2, harvest[i, c]) | c in CROPS])])
+         | i in DAYS])];
