@@ -40,14 +40,14 @@ array[CROPS] of float: revenue     = [50, 175, 40, 110, 35, 80, 220, 120, 30];
 array[CROPS] of int: days_grow   = [7, 12, 10, 6, 4, 6, 13, 8, 6];
 array[CROPS] of int: days_regrow = [0,  0,  3, 0, 0, 0,  0, 4, 0];
 
-% Model variables.
+% Variables.
 array[DAYS, CROPS] of var 0..seeds_max: planted;
 array[DAYS, CROPS] of var int: harvest;
 array[DAYS, CROPS] of var float: wallet_crop;
 array[DAYS] of var float: wallet;
 array[DAYS, CROPS] of var float: expenses_crop;
 array[DAYS] of var float: expenses;
-% Model variable dimension reduction.
+% Variable dimensional reduction.
 constraint
   forall(i in DAYS)(
     wallet[i] = sum([wallet_crop[i, c] | c in CROPS]));
