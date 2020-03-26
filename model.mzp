@@ -26,12 +26,14 @@
         }
     ],
     "openFiles": [
-        "spring.mzn"
+        "model.mzn"
     ],
     "openTab": 0,
     "projectFiles": [
+        "fall.dzn",
+        "model.mzn",
         "spring.dzn",
-        "spring.mzn"
+        "summer.dzn"
     ],
     "projectSolverConfigs": [
     ],
