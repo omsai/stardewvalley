@@ -1,20 +1,6 @@
-% Spring season crops:
-%
-% | Plant       | Buy | Sell | Days | Regrow |
-% |-------------+-----+------+------+--------|
-% | Blue Jazz   |  30 |   50 |    7 |        |
-% | Cauliflower |  80 |  175 |   12 |        |
-% | Green Bean  |  60 |   40 |   10 |      3 |
-% | Kale        |  70 |  110 |    6 |        |
-% | Parsnip     |  20 |   35 |    4 |        |
-% | Potato      |  50 |   80 |    6 |        |
-% | Rhubarb     | 100 |  220 |   13 |        |
-% | Strawberry  | 100 |  120 |    8 |      4 |
-% | Tulip       |  20 |   30 |    6 |        |
-%
 % Model the following:
 % - 28 days per season.
-% - Maximum available money; start with 500 in the spring.
+% - Maximum available money.
 % - Seed cost and replanting time.
 % - Maximum number of seeds that can be purchased from the seed store.
 % - Plot size can grow during the season.
@@ -27,20 +13,18 @@
 % - Days of the week when the seed store is closed.
 
 % Data.
-int: n_days = 28;
-float: wallet_init = 500.0;
-int: seeds_max = 20;
-set of int: DAYS = 1..n_days;
-enum CROPS = { blue_jazz, cauliflower, green_bean, kale, parsnip, potato,
-               rhubarb,   strawberry,  tulip};
-array[CROPS] of string: crop_initials = ["ja", "cf", "gb", "kl", "ps", "po",
-                                         "ru", "st", "tu"];
-array[CROPS] of float: cost_seeds  = [30,  80, 60,  70, 20, 50, 100, 100, 20];
-array[CROPS] of float: revenue     = [50, 175, 40, 110, 35, 80, 220, 120, 30];
-array[CROPS] of int: days_grow   = [7, 12, 10, 6, 4, 6, 13, 8, 6];
-array[CROPS] of int: days_regrow = [0,  0,  3, 0, 0, 0,  0, 4, 0];
+int: n_days;
+float: wallet_init;
+int: seeds_max;
+enum CROPS;
+array[CROPS] of string: crop_initials;
+array[CROPS] of float: cost_seeds;
+array[CROPS] of float: revenue;
+array[CROPS] of int: days_grow;
+array[CROPS] of int: days_regrow;
 
 % Variables.
+set of int: DAYS = 1..n_days;
 array[DAYS, CROPS] of var 0..seeds_max: planted;
 array[DAYS, CROPS] of var int: harvest;
 array[DAYS, CROPS] of var float: wallet_crop;

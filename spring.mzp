@@ -30,6 +30,7 @@
     ],
     "openTab": 0,
     "projectFiles": [
+        "spring.dzn",
         "spring.mzn"
     ],
     "projectSolverConfigs": [
