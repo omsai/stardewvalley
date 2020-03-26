@@ -1,11 +1,11 @@
-% Model the following:
+% Models the following:
 % - 28 days per season.
 % - Maximum available money.
 % - Seed cost and replanting time.
 % - Maximum number of seeds that can be purchased from the seed store.
 % - Plot size can grow during the season.
 %
-% Ignore the following for now:
+% Ignores the following for now:
 % - Fertilizer creating gold and silver crops.
 % - Plot size.
 % - Watering time.
