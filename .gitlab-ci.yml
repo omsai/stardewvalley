@@ -8,7 +8,7 @@ before_script:
   - export tarball=$(basename $url)
   - test -f $(basename $url) || wget $url -O downloads/$tarball
   - tar -xf downloads/$tarball
-  - export PATH=$PWD/${tarball%.tgz}/bin
+  - export PATH=$PWD/${tarball%.tgz}/bin:$PATH
   - export minizinc="minizinc --output-time --time-limit 60000 --solver Cbc model.mzn"
 
 pages:
