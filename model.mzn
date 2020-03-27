@@ -103,7 +103,8 @@ solve maximize wallet[n_days];
 
 output
   ["day | wallet   | expenses | " ++
-   "plant                               | harvest\n"] ++
+   "plant" ++   join("", [" " | c in 1..(length(CROPS) * 4 - 5)]) ++
+   "| harvest\n"] ++
   ["    |          |          |  " ++
   join("  ", [crop_initials[c] | c in CROPS]) ++ " |  " ++
   join("  ", [crop_initials[c] | c in CROPS]) ++ "\n"] ++
