@@ -9,11 +9,11 @@ before_script:
   - test -f $(basename $url) || wget $url -O downloads/$tarball
   - tar -xf downloads/$tarball
   - export PATH=$PWD/${tarball%.tgz}/bin
-  - alias minizinc="minizinc --output-time --time-limit 5000 --solver Cbc model.mzn"
+  - export $minizinc="minizinc --output-time --time-limit 5000 --solver Cbc model.mzn"
 
 test:
   stage: test
   script:
-    - minizinc --data spring.dzn
-    - minizinc --data summer.dzn
-    - minizinc --data fall.dzn
+    - $minizinc --data spring.dzn
+    - $minizinc --data summer.dzn
+    - $minizinc --data fall.dzn
