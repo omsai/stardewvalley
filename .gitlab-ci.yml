@@ -11,9 +11,16 @@ before_script:
   - export PATH=$PWD/${tarball%.tgz}/bin
   - export minizinc="minizinc --output-time --time-limit 60000 --solver Cbc model.mzn"
 
-test:
-  stage: test
+pages:
+  stage: deploy
   script:
-    - $minizinc --data spring.dzn
-    - $minizinc --data summer.dzn
-    - $minizinc --data fall.dzn
+    - mkdir -vp public
+    - export out=public/index.html
+    - echo '<!DOCTYPE html><title>MiniZinc solutions for Stardew Valley farming</title><body><pre>' > $out
+    - $minizinc --data spring.dzn | tee -a $out
+    - $minizinc --data summer.dzn | tee -a $out
+    - $minizinc --data fall.dzn   | tee -a $out
+    - echo '</pre><br/><a href="https://gitlab.com/omsai/stardewvalley/">&laquo; Back to GitLab source</a></body>' >> $out
+  artifacts:
+    paths:
+      - public/
