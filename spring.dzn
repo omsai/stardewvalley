@@ -13,7 +13,7 @@
 % | Tulip       |  20 |   30 |    6 |        |
 
 n_days = 28;
-wallet_init = 500.0;
+wallet_init = 800.0;	   % Includes cost of gifted 15 parsnip seeds.
 seeds_max = 20;
 CROPS = { blue_jazz,  cauliflower, green_bean, kale, parsnip, potato, rhubarb,
           strawberry, tulip};
@@ -22,3 +22,5 @@ cost_seeds  = [30,  80, 60,  70, 20, 50, 100, 100, 20];
 revenue     = [50, 175, 40, 110, 35, 80, 220, 120, 30];
 days_grow   = [7, 12, 10, 6, 4, 6, 13, 8, 6];
 days_regrow = [0,  0,  3, 0, 0, 0,  0, 4, 0];
+% Pierre's gift of 15 parsnip seeds.
+seeds_init =  [0, 0, 0, 0, 15, 0, 0, 0, 0];

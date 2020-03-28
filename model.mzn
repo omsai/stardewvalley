@@ -22,6 +22,7 @@ array[CROPS] of float: cost_seeds;
 array[CROPS] of float: revenue;
 array[CROPS] of int: days_grow;
 array[CROPS] of int: days_regrow;
+array[CROPS] of float: seeds_init;
 
 % Variables.
 set of int: DAYS = 1..n_days;
@@ -67,6 +68,7 @@ constraint forall(i in DAYS)(forall(c in CROPS)(harvest[i, c] >= 0));
 % Boundaries to speed up computation.
 constraint forall(i in DAYS)(forall(c in CROPS)(wallet_crop[i, c] >= 0.0));
 constraint forall(i in DAYS)(forall(c in CROPS)(expenses_crop[i, c] >= 0.0));
+constraint forall(c in CROPS)(planted[1, c] >= seeds_init[c]);
 
 % Costs.
 constraint
